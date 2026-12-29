@@ -2,803 +2,707 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PRO-BET-PRONO v7.0 • Pronostics Réalistes & Coupons</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#070d1a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="PRO-BET-PRONO" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PronoLive — Scores, Logos & Machine IA</title>
+  <meta name="theme-color" content="#0f172a" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    :root {
-      --bg: #070d1a;
-      --card: #0f172a;
-      --card-2: #1e293b;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --gold: #f59e0b;
-      --green: #10b981;
-      --blue: #38bdf8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 45px;
-      min-height: 100vh;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(7, 13, 26, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    #btn-back-home {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--gold);
-      font-size: 20px;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .brand {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-    }
-
-    .badge-ver {
-      background: rgba(16, 185, 129, 0.18);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      margin-left: 5px;
-    }
-
-    .currency-pill {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    main {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .kpi-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-
-    .kpi-val {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--green);
-    }
-
-    .kpi-label {
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 2px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-    }
-
-    .card h2 {
-      font-size: 16px;
-      margin-bottom: 5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card p.sub {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.45;
-      margin-bottom: 12px;
-    }
-
-    .ad-slot {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 12px auto;
-      min-height: 55px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px dashed rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      overflow: hidden;
-      padding: 4px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: linear-gradient(135deg, #f59e0b, #fbbf24);
-      color: #0f172a;
-      border: none;
-      border-radius: 11px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-whatsapp {
-      width: 100%;
-      margin-top: 10px;
-      padding: 12px;
-      border: none;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #25D366, #128C7E);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
-    }
-
-    .btn-secondary {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .filters {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 4px 0 10px;
-      scrollbar-width: none;
-    }
-    .filters::-webkit-scrollbar { display: none; }
-
-    .filter-btn {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .filter-btn.active {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(245, 158, 11, 0.14);
-    }
-
-    .match-card {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .match-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .match-meta {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .src-badge {
-      font-size: 9px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-    .src-badge.real {
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border-color: rgba(16, 185, 129, 0.35);
-    }
-
-    /* Pastille Value Bet / EV */
-    .ev-badge {
-      font-size: 9px;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(148, 163, 184, 0.14);
-      color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-    }
-    .ev-badge.positive {
-      background: rgba(16, 185, 129, 0.22);
-      color: #34d399;
-      border-color: rgba(16, 185, 129, 0.5);
-    }
-
-    .match-teams {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .conf-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .conf-bar {
-      flex: 1;
-      max-width: 90px;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .conf-fill {
-      height: 100%;
-      border-radius: 999px;
-    }
-
-    .match-pick-box {
-      flex-shrink: 0;
-      text-align: right;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.38);
-      border-radius: 11px;
-      padding: 8px 10px;
-      min-width: 118px;
-      max-width: 155px;
-    }
-
-    .match-pick-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: #34d399;
-      line-height: 1.25;
-    }
-
-    .match-pick-odd {
-      font-size: 12px;
-      font-weight: 800;
-      color: #fbbf24;
-      margin-top: 3px;
-    }
-
-    .coupon-summary {
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 12px;
-      font-size: 13px;
-      line-height: 1.65;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    input {
-      width: 100%;
-      background: #070d1a;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 14px;
-      outline: none;
-    }
-    input:focus {
-      border-color: var(--gold);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .status-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px 12px 24px;
-      margin-top: 16px;
-      color: var(--muted);
-      font-size: 13px;
-      letter-spacing: 0.4px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
+    body { background: #0b1120; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
+<body class="pb-24">
 
-  <header>
-    <div class="header-left">
-      <button id="btn-back-home" onclick="goHomeSafe()" aria-label="Retour en haut">←</button>
-      <div class="brand">⚽ PRO-BET-PRONO <span class="badge-ver">v7.0</span></div>
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-white/10 px-4 py-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center font-black text-slate-950">P</div>
+        <div>
+          <h1 class="font-bold text-base leading-tight">PronoLive</h1>
+          <p class="text-[11px] text-slate-400">API-Football • <span id="header-winrate" class="text-emerald-400 font-semibold">Taux: --%</span></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openSection('history')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs flex items-center gap-1" title="Historique & Statistiques">
+          <i data-lucide="history" class="w-4 h-4"></i>
+        </button>
+        <button onclick="openSection('favorites')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs flex items-center gap-1" title="Favoris">
+          <i data-lucide="star" class="w-4 h-4 text-amber-400"></i>
+        </button>
+        <button onclick="toggleCouponDrawer()" class="relative px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="ticket" class="w-4 h-4"></i>
+          <span>Coupon</span>
+          <span id="coupon-count" class="px-1.5 py-0.5 rounded-full bg-slate-950 text-emerald-400 text-[10px]">0</span>
+        </button>
+      </div>
     </div>
-    <div class="currency-pill">FCFA</div>
+
+    <!-- BARRE MACHINE À CHOISIR INTELLIGENTE -->
+    <div class="max-w-3xl mx-auto mt-3 p-2 rounded-xl bg-slate-950/70 border border-emerald-500/20 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+      <span class="text-[11px] font-bold text-emerald-400 whitespace-nowrap flex items-center gap-1 pl-1">
+        <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Machine IA :
+      </span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="generateSmartCoupon('safe')" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/30 text-[11px] font-bold text-emerald-300 hover:text-white transition whitespace-nowrap">
+          Prudent
+        </button>
+        <button onclick="generateSmartCoupon('balanced')" class="px-2.5 py-1 rounded-lg bg-sky-600/20 hover:bg-sky-600 border border-sky-500/30 text-[11px] font-bold text-sky-300 hover:text-white transition whitespace-nowrap">
+          Équilibré
+        </button>
+        <button onclick="generateSmartCoupon('value')" class="px-2.5 py-1 rounded-lg bg-amber-600/20 hover:bg-amber-600 border border-amber-500/30 text-[11px] font-bold text-amber-300 hover:text-white transition whitespace-nowrap">
+          Value Bet
+        </button>
+      </div>
+    </div>
+
+    <!-- ONGLETS BOOKMAKER -->
+    <div class="max-w-3xl mx-auto flex gap-2 mt-3 overflow-x-auto no-scrollbar">
+      <button onclick="switchTab('live')" id="tab-live" class="tab-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-800 text-slate-200 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> En direct
+      </button>
+      <button onclick="switchTab('today')" id="tab-today" class="tab-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-emerald-600 text-white">Aujourd'hui</button>
+      <button onclick="switchTab('tomorrow')" id="tab-tomorrow" class="tab-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-800 text-slate-200">Demain</button>
+      <button onclick="switchTab('week')" id="tab-week" class="tab-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-800 text-slate-200">Cette semaine</button>
+    </div>
+
+    <!-- RECHERCHE & FILTRES -->
+    <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-2 mt-3">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+        <input id="search-input" type="text" placeholder="Rechercher une équipe..."
+               oninput="onSearchChange(this.value)"
+               class="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-800 border border-white/10 text-xs focus:outline-none focus:border-emerald-500" />
+      </div>
+      <select id="filter-country" onchange="onCountryChange(this.value)"
+              class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-white/10 text-xs focus:outline-none focus:border-emerald-500">
+        <option value="all">Tous les pays</option>
+      </select>
+      <select id="filter-league" onchange="onLeagueChange(this.value)"
+              class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-white/10 text-xs focus:outline-none focus:border-emerald-500">
+        <option value="all">Toutes les ligues</option>
+      </select>
+    </div>
   </header>
 
-  <main>
-    <!-- INDICATEURS DE FIABILITÉ -->
-    <div class="kpi-strip">
-      <div class="kpi-box">
-        <div class="kpi-val" id="kpi-total">--</div>
-        <div class="kpi-label">Matchs vérifiés</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-val" id="kpi-real">--</div>
-        <div class="kpi-label">Cotes réelles</div>
-      </div>
-      <div class="kpi-box">
-        <div class="kpi-val" id="kpi-conf">--%</div>
-        <div class="kpi-label">Confiance moy.</div>
-      </div>
-    </div>
-
-    <!-- 1. COUPON PROPOSÉ (JUSQU'À 5 ÉQUIPES) -->
-    <section id="section-coupon" class="card">
-      <h2>🎟️ Coupon proposé (max. 5 matchs)</h2>
-      <p class="sub">
-        Sélection classée par probabilité réelle (marge bookmaker retirée) et valeur espérée (EV). Aucun gain n'est garanti.
-      </p>
-
-      <div id="coupon-selections"></div>
-
-      <div class="grid-2">
-        <div>
-          <label for="coupon-stake">Mise (FCFA)</label>
-          <input id="coupon-stake" type="number" value="1000" oninput="renderCouponSummary()" />
-        </div>
-        <div>
-          <label for="coupon-size">Nombre de matchs (1 à 5)</label>
-          <input id="coupon-size" type="number" min="1" max="5" value="5" onchange="renderCoupon()" />
-        </div>
-      </div>
-
-      <div id="coupon-summary" class="coupon-summary"></div>
-
-      <button class="btn-primary" style="margin-top:12px;" onclick="shuffleCoupon()">
-        🔄 Proposer un autre coupon
-      </button>
-
-      <button class="btn-whatsapp" type="button" onclick="shareCouponWhatsApp()">
-        📲 Partager le coupon sur WhatsApp
-      </button>
-    </section>
-
-    <!-- 1ER CODE ADSTERRA (Native Banner) -->
-    <div class="ad-slot" id="adsterra-banner-top">
-      <script async fetchpriority="high" data-cfasync="false" src="https://czernik.org/21/b3af32ab987d483544ae36f45ba5cf3c"></script>
-      <div id="container-b3af32ab987d483544ae36f45ba5cf3c"></div>
-    </div>
-
-    <!-- 2. TOUS LES PRONOSTICS PAR MATCHS -->
-    <section id="section-matches" class="card">
-      <h2>⚽ Pronostics par matchs</h2>
-      <p class="sub">
-        Équipes, fiabilité réelle et Value (EV) à gauche • Pronostic et cote à droite.
-      </p>
-
-      <div class="filters" id="league-filters">
-        <button class="filter-btn active" onclick="setFilter('ALL', this)">Tous</button>
-        <button class="filter-btn" onclick="setFilter('Premier League', this)">Premier League</button>
-        <button class="filter-btn" onclick="setFilter('Champions League', this)">LDC</button>
-        <button class="filter-btn" onclick="setFilter('La Liga', this)">La Liga</button>
-        <button class="filter-btn" onclick="setFilter('Ligue 1', this)">Ligue 1</button>
-      </div>
-
-      <div id="matches-list"></div>
-
-      <div class="status-row">
-        <span id="matches-count">Chargement des matchs...</span>
-        <button class="btn-secondary" onclick="loadMatches()">↻ Actualiser</button>
-      </div>
-    </section>
+  <!-- CONTENU PRINCIPAL -->
+  <main class="max-w-3xl mx-auto px-4 pt-4">
+    <div id="status-banner" class="hidden mb-3"></div>
+    <div id="matches-container" class="space-y-3"></div>
   </main>
 
-  <footer>
-    🛡️ PRO-BET-PRONO v7.0 — <strong style="color: #ffffff;">Créé par Lanciné Doumbia</strong>
-  </footer>
+  <!-- MODALE FICHE MATCH (Stats, Over/Under 2.5, BTTS, Pronostic IA) -->
+  <div id="match-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-slate-900 border border-white/10 w-full max-w-lg rounded-t-2xl sm:rounded-2xl max-h-[88vh] overflow-y-auto p-4">
+      <div class="flex justify-between items-center pb-3 border-b border-white/10">
+        <span id="modal-league" class="text-xs font-semibold text-emerald-400"></span>
+        <button onclick="closeMatchModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="pt-4 space-y-4"></div>
+    </div>
+  </div>
 
-  <script>
-    let allMatches = [];
-    let currentFilter = "ALL";
-    let couponOffset = 0;
-    let currentCouponPicks = [];
-
-    function goHomeSafe() {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function setFilter(filterVal, btnEl) {
-      currentFilter = filterVal;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderMatches();
-    }
-
-    function formatKickoff(isoStr) {
-      try {
-        const d = new Date(isoStr);
-        return d.toLocaleString("fr-FR", {
-          day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
-        });
-      } catch {
-        return isoStr || "";
-      }
-    }
-
-    function getConfidence(m) {
-      if (m.impliedProb && !isNaN(m.impliedProb)) {
-        return Math.min(92, Math.max(30, Math.round(Number(m.impliedProb))));
-      }
-      const odd = Number(m.safeOdd || 1.45);
-      return Math.min(90, Math.max(30, Math.round((1 / odd) * 100)));
-    }
-
-    function getEvBadgeHtml(m) {
-      if (typeof m.evPct === "number" && !isNaN(m.evPct)) {
-        const sign = m.evPct > 0 ? "+" : "";
-        const isPos = m.evPct > 0;
-        const label = isPos ? `Value ${sign}${m.evPct.toFixed(1)}%` : `EV ${m.evPct.toFixed(1)}%`;
-        return `<span class="ev-badge ${isPos ? "positive" : ""}">${label}</span>`;
-      }
-      return "";
-    }
-
-    function confColor(val) {
-      if (val >= 70) return "#10b981";
-      if (val >= 55) return "#f59e0b";
-      return "#38bdf8";
-    }
-
-    async function loadMatches() {
-      const listEl = document.getElementById("matches-list");
-      const countEl = document.getElementById("matches-count");
-      countEl.textContent = "Actualisation...";
-
-      try {
-        const res = await fetch("matches.json?t=" + Date.now());
-        if (!res.ok) throw new Error("matches.json introuvable");
-        const data = await res.json();
-        allMatches = Array.isArray(data.matches) ? data.matches : [];
-        updateKpis();
-        renderCoupon();
-        renderMatches();
-      } catch (err) {
-        listEl.innerHTML = `<p style="font-size:13px; color:#f87171;">Impossible de charger matches.json.</p>`;
-        countEl.textContent = "0 match(s)";
-      }
-    }
-
-    function getFutureMatches() {
-      const now = Date.now();
-      return allMatches.filter(m => {
-        const k = new Date(m.kickoff).getTime();
-        return !isNaN(k) && k > now;
-      });
-    }
-
-    function updateKpis() {
-      const future = getFutureMatches();
-      const realCount = future.filter(m => m.pickSource === "Sportmonks Odds").length;
-      const avgConf = future.length
-        ? Math.round(future.reduce((acc, m) => acc + getConfidence(m), 0) / future.length)
-        : 0;
-
-      document.getElementById("kpi-total").textContent = future.length;
-      document.getElementById("kpi-real").textContent = realCount;
-      document.getElementById("kpi-conf").textContent = `${avgConf}%`;
-    }
-
-    function matchCardHtml(m, prefixLabel) {
-      const pick = m.safePick || "Double Chance 1X";
-      const oddTxt = m.safeOdd ? `Cote ${Number(m.safeOdd).toFixed(2)}` : "Cote —";
-      const conf = getConfidence(m);
-      const col = confColor(conf);
-      const isReal = m.pickSource === "Sportmonks Odds";
-      const srcHtml = isReal
-        ? `<span class="src-badge real">✓ Cote réelle</span>`
-        : `<span class="src-badge">📊 Estimation</span>`;
-      const evHtml = getEvBadgeHtml(m);
-
-      return `
-        <div class="match-card">
-          <div class="match-info">
-            <div class="match-meta">
-              <span>${prefixLabel ? prefixLabel + " • " : ""}${m.league || "Football"}</span>
-              <span>${formatKickoff(m.kickoff)}</span>
-              ${srcHtml}
-              ${evHtml}
-            </div>
-            <div class="match-teams">${m.home} – ${m.away}</div>
-            <div class="conf-row">
-              <span>Fiabilité ${conf}%</span>
-              <div class="conf-bar">
-                <div class="conf-fill" style="width:${conf}%; background:${col};"></div>
-              </div>
-            </div>
-          </div>
-          <div class="match-pick-box">
-            <div class="match-pick-label">${pick}</div>
-            <div class="match-pick-odd">${oddTxt}</div>
-          </div>
+  <!-- TIROIR COUPON -->
+  <div id="coupon-drawer" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex justify-end">
+    <div class="bg-slate-900 border-l border-white/10 w-full max-w-sm h-full flex flex-col">
+      <div class="p-4 border-b border-white/10 flex items-center justify-between">
+        <h2 class="font-bold text-base flex items-center gap-2">
+          <i data-lucide="ticket" class="w-5 h-5 text-emerald-400"></i> Mon Coupon
+        </h2>
+        <button onclick="toggleCouponDrawer()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="coupon-items" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+      <div class="p-4 border-t border-white/10 bg-slate-950/60 space-y-2.5">
+        <div class="flex justify-between text-sm">
+          <span class="text-slate-400">Cote totale</span>
+          <span id="coupon-total-odd" class="font-black text-emerald-400">1.00</span>
         </div>
-      `;
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="saveCouponToHistory()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">
+            Sauvegarder
+          </button>
+          <button onclick="shareCouponWhatsApp()" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i> WhatsApp
+          </button>
+        </div>
+        <button onclick="clearCoupon()" class="w-full py-1.5 text-[11px] text-red-400 hover:text-red-300">Vider le coupon</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE FAVORIS / HISTORIQUE -->
+  <div id="side-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-slate-900 border border-white/10 w-full max-w-lg rounded-t-2xl sm:rounded-2xl max-h-[85vh] overflow-y-auto p-4">
+      <div class="flex justify-between items-center pb-3 border-b border-white/10">
+        <h3 id="side-modal-title" class="font-bold text-sm"></h3>
+        <button onclick="document.getElementById('side-modal').classList.add('hidden')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="side-modal-body" class="pt-3 space-y-2.5"></div>
+    </div>
+  </div>
+
+<script>
+// ================= CONFIGURATION =================
+// IMPORTANT : La clé API-Football NE DOIT PAS être mise côté client.
+// Passe par un proxy (Supabase Edge Function ou Cloudflare Worker) qui ajoute x-apisports-key.
+const PROXY_URL = 'https://TON-PROJET.supabase.co/functions/v1/football-proxy';
+
+const PRIORITY_LEAGUES = [2, 3, 39, 140, 135, 78, 61, 386];
+const CACHE_PREFIX = 'pronolive_matches_v1_';
+const CACHE_TTL_MS = 10 * 60 * 1000;
+
+// ================= ÉTAT GLOBAL =================
+let currentTab = 'today';
+let currentFixtures = [];
+let expandedLeagues = new Set(PRIORITY_LEAGUES);
+let searchQuery = '';
+let selectedCountry = 'all';
+let selectedLeague = 'all';
+let coupon = JSON.parse(localStorage.getItem('pronolive_coupon') || '[]');
+let favorites = JSON.parse(localStorage.getItem('pronolive_favorites') || '[]');
+let historyList = JSON.parse(localStorage.getItem('pronolive_history') || '[]');
+let lastScoresMap = {};
+
+// ================= LOGOS & INITIALES =================
+function getTeamColor(name = '') {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  return `hsl(${Math.abs(hash) % 360}, 62%, 42%)`;
+}
+
+function getTeamInitials(name = '?') {
+  return name.replace(/[^a-zA-Z0-9\s]/g, '').trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || '').join('') || '?';
+}
+
+function renderTeamLogo(name, logoUrl, sizePx = 34) {
+  const safeName = (name || 'Équipe').replace(/"/g, '&quot;');
+  const initials = getTeamInitials(name);
+  const bg = getTeamColor(name);
+  const fs = Math.max(10, Math.round(sizePx * 0.36));
+
+  if (!logoUrl) {
+    return `<div style="width:${sizePx}px;height:${sizePx}px;background:${bg};font-size:${fs}px" class="shrink-0 rounded-full flex items-center justify-center font-bold text-white shadow-sm select-none">${initials}</div>`;
+  }
+  return `
+    <div style="width:${sizePx}px;height:${sizePx}px" class="shrink-0 rounded-full bg-white p-0.5 flex items-center justify-center overflow-hidden shadow-sm">
+      <img src="${logoUrl}" alt="Logo ${safeName}" loading="lazy" class="w-full h-full object-contain"
+           onerror="this.parentElement.style.background='${bg}';this.parentElement.innerHTML='<span style=&quot;font-size:${fs}px&quot; class=&quot;font-bold text-white select-none&quot;>${initials}</span>';" />
+    </div>`;
+}
+
+function renderLeagueLogo(logoUrl, sizePx = 20) {
+  if (!logoUrl) return '';
+  return `<img src="${logoUrl}" style="width:${sizePx}px;height:${sizePx}px" class="shrink-0 object-contain bg-white rounded-sm p-0.5" onerror="this.style.display='none'" />`;
+}
+
+// ================= MACHINE À CHOISIR INTELLIGENTE =================
+function analyzeMatchSmart(match) {
+  const s = match.fixture.status.short;
+  if (['PST', 'CANC', 'ABD', 'FT', 'AET', 'PEN'].includes(s)) return [];
+
+  const recs = [];
+
+  if (match.odds1X2) {
+    const oH = parseFloat(match.odds1X2.home);
+    const oA = parseFloat(match.odds1X2.away);
+    const pHome = (1 / oH) * 100;
+    const pAway = (1 / oA) * 100;
+
+    const predHome = match.predictions?.percent?.home ? parseFloat(match.predictions.percent.home) : pHome;
+    const predAway = match.predictions?.percent?.away ? parseFloat(match.predictions.percent.away) : pAway;
+
+    const candidates = [
+      { market: '1', label: `Victoire ${match.teams.home.name}`, odd: oH, prob: predHome },
+      { market: '2', label: `Victoire ${match.teams.away.name}`, odd: oA, prob: predAway }
+    ];
+
+    for (const c of candidates) {
+      if (!isFinite(c.odd) || c.odd <= 1) continue;
+      const value = (c.prob / 100) * c.odd;
+      if (c.prob >= 56 || value >= 1.07) {
+        const confidence = Math.min(95, Math.round((c.prob * 0.7) + (Math.min(value, 1.3) * 20)));
+        recs.push({
+          id: match.fixture.id,
+          home: match.teams.home,
+          away: match.teams.away,
+          market: c.market,
+          label: c.label,
+          odd: c.odd.toFixed(2),
+          prob: Math.round(c.prob),
+          value: value.toFixed(2),
+          confidence,
+          reason: value >= 1.07
+            ? `Value Bet (${Math.round(c.prob)}% estimé vs cote ${c.odd.toFixed(2)})`
+            : `Favori statistique solide (${Math.round(c.prob)}%)`
+        });
+      }
     }
+  }
 
-    function renderMatches() {
-      const listEl = document.getElementById("matches-list");
-      const countEl = document.getElementById("matches-count");
-
-      const filtered = getFutureMatches().filter(m => {
-        if (currentFilter === "ALL") return true;
-        return (m.league || "").toLowerCase().includes(currentFilter.toLowerCase());
+  if (match.oddsOU25?.over && match.predictions?.goals?.home && match.predictions?.goals?.away) {
+    const xg = Math.abs(parseFloat(match.predictions.goals.home)) + Math.abs(parseFloat(match.predictions.goals.away));
+    const oddO = parseFloat(match.oddsOU25.over);
+    if (xg >= 2.8 && isFinite(oddO)) {
+      recs.push({
+        id: match.fixture.id,
+        home: match.teams.home,
+        away: match.teams.away,
+        market: 'Over 2.5',
+        label: 'Plus de 2.5 buts',
+        odd: oddO.toFixed(2),
+        prob: 65,
+        value: (0.65 * oddO).toFixed(2),
+        confidence: 74,
+        reason: `Moyenne de buts attendue élevée (~${xg.toFixed(1)} buts)`
       });
-
-      countEl.textContent = `${filtered.length} match(s) futur(s) vérifié(s)`;
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<p style="font-size:13px; color:var(--muted); padding:10px 0;">Aucun match futur vérifiable pour ce filtre.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(m => matchCardHtml(m, "")).join("");
     }
+  }
 
-    function shuffleCoupon() {
-      couponOffset += 1;
-      renderCoupon();
+  return recs.sort((a, b) => b.confidence - a.confidence);
+}
+
+function generateSmartCoupon(mode = 'safe') {
+  let picks = [];
+  for (const f of currentFixtures) {
+    const res = analyzeMatchSmart(f);
+    if (res.length) picks.push(res[0]);
+  }
+
+  if (mode === 'safe') {
+    picks = picks.filter(p => p.confidence >= 66 && parseFloat(p.odd) <= 1.75).slice(0, 3);
+  } else if (mode === 'balanced') {
+    picks = picks.filter(p => p.confidence >= 58 && parseFloat(p.odd) <= 2.15).slice(0, 4);
+  } else {
+    picks = picks.filter(p => parseFloat(p.value) >= 1.07).slice(0, 5);
+  }
+
+  if (!picks.length) {
+    alert('Aucun match ne remplit les critères de confiance stricts pour ce profil actuellement.');
+    return;
+  }
+
+  coupon = picks.map(p => ({
+    id: p.id,
+    home: p.home,
+    away: p.away,
+    market: p.market,
+    odd: p.odd,
+    confidence: p.confidence,
+    reason: p.reason
+  }));
+  saveCouponState();
+  toggleCouponDrawer();
+}
+
+// ================= CACHE & APPEL API =================
+function getCache(tab) {
+  try { return JSON.parse(localStorage.getItem(CACHE_PREFIX + tab) || 'null'); } catch { return null; }
+}
+
+function saveCache(tab, fixtures) {
+  const now = new Date();
+  localStorage.setItem(CACHE_PREFIX + tab, JSON.stringify({
+    timestamp: now.getTime(),
+    timeLabel: now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+    fixtures
+  }));
+}
+
+async function fetchMatches(tab, forceRefresh = false) {
+  const cached = getCache(tab);
+  const isFresh = cached && (Date.now() - cached.timestamp < CACHE_TTL_MS);
+  const banner = document.getElementById('status-banner');
+
+  if (cached && !forceRefresh && tab !== 'live' && isFresh) {
+    banner.classList.add('hidden');
+    currentFixtures = cached.fixtures;
+    populateFilters(currentFixtures);
+    renderMatchesView();
+    return;
+  }
+
+  const today = new Date();
+  let query = '';
+  if (tab === 'live') query = 'endpoint=fixtures&live=all';
+  else if (tab === 'today') query = `endpoint=fixtures&date=${today.toISOString().split('T')[0]}`;
+  else if (tab === 'tomorrow') {
+    const t = new Date(today); t.setDate(t.getDate() + 1);
+    query = `endpoint=fixtures&date=${t.toISOString().split('T')[0]}`;
+  } else {
+    const end = new Date(today); end.setDate(end.getDate() + 7);
+    query = `endpoint=fixtures&from=${today.toISOString().split('T')[0]}&to=${end.toISOString().split('T')[0]}`;
+  }
+
+  try {
+    const res = await fetch(`${PROXY_URL}?${query}`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const fixtures = data.response || [];
+    saveCache(tab, fixtures);
+    currentFixtures = fixtures;
+    banner.classList.add('hidden');
+    populateFilters(currentFixtures);
+    renderMatchesView();
+  } catch (e) {
+    if (cached && cached.fixtures) {
+      currentFixtures = cached.fixtures;
+      banner.className = 'mb-3 p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-between gap-2 text-xs';
+      banner.innerHTML = `<span>Données hors ligne, dernière mise à jour à <b>${cached.timeLabel}</b></span>
+        <button onclick="fetchMatches('${tab}', true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold shrink-0">Réessayer</button>`;
+      banner.classList.remove('hidden');
+      populateFilters(currentFixtures);
+      renderMatchesView();
+    } else {
+      banner.className = 'mb-3 p-4 rounded-xl bg-red-500/15 border border-red-500/30 text-center text-xs space-y-2';
+      banner.innerHTML = `<p>Impossible de joindre le proxy API-Football (non configuré ou hors ligne).</p>
+        <button onclick="fetchMatches('${tab}', true)" class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-bold">Réessayer</button>`;
+      banner.classList.remove('hidden');
+      document.getElementById('matches-container').innerHTML = '';
     }
+  }
+}
 
-    function renderCoupon() {
-      const container = document.getElementById("coupon-selections");
-      const sizeInput = document.getElementById("coupon-size");
-      const size = Math.min(5, Math.max(1, parseInt(sizeInput.value, 10) || 5));
-      sizeInput.value = size;
+// ================= ONGLETS & FILTRES =================
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.className = 'tab-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-slate-800 text-slate-200 flex items-center gap-1.5';
+  });
+  const active = document.getElementById('tab-' + tab);
+  if (active) active.className = 'tab-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-emerald-600 text-white flex items-center gap-1.5';
+  fetchMatches(tab, tab === 'live');
+}
 
-      const eligible = getFutureMatches()
-        .slice()
-        .sort((a, b) => getConfidence(b) - getConfidence(a));
+function populateFilters(fixtures) {
+  const countries = [...new Set(fixtures.map(f => f.league.country))].sort();
+  document.getElementById('filter-country').innerHTML = `<option value="all">Tous les pays</option>` +
+    countries.map(c => `<option value="${c}" ${selectedCountry === c ? 'selected' : ''}>${c}</option>`).join('');
 
-      if (!eligible.length) {
-        currentCouponPicks = [];
-        container.innerHTML = `<p style="font-size:13px; color:var(--muted);">Aucun match disponible pour composer un coupon.</p>`;
-        renderCouponSummary();
-        return;
-      }
+  const leaguesMap = new Map();
+  fixtures.forEach(f => leaguesMap.set(String(f.league.id), `${f.league.country} - ${f.league.name}`));
+  document.getElementById('filter-league').innerHTML = `<option value="all">Toutes les ligues</option>` +
+    [...leaguesMap.entries()].map(([id, label]) => `<option value="${id}" ${selectedLeague === id ? 'selected' : ''}>${label}</option>`).join('');
+}
 
-      const picks = [];
-      for (let i = 0; i < Math.min(size, eligible.length); i++) {
-        const idx = (couponOffset * size + i) % eligible.length;
-        if (!picks.includes(eligible[idx])) picks.push(eligible[idx]);
-      }
-      currentCouponPicks = picks;
+function onSearchChange(val) { searchQuery = val.trim().toLowerCase(); renderMatchesView(); }
+function onCountryChange(val) { selectedCountry = val; renderMatchesView(); }
+function onLeagueChange(val) { selectedLeague = val; renderMatchesView(); }
+function toggleLeague(id) { expandedLeagues.has(id) ? expandedLeagues.delete(id) : expandedLeagues.add(id); renderMatchesView(); }
 
-      container.innerHTML = picks.map((m, i) => matchCardHtml(m, `Sélection ${i + 1}`)).join("");
-      renderCouponSummary();
+// ================= RENDU LISTE BOOKMAKER =================
+function formatLocalTime(iso) {
+  return new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+}
+
+function renderStatusBadge(statusShort, elapsed) {
+  if (['1H', '2H', 'HT', 'ET', 'P', 'BT'].includes(statusShort)) {
+    const min = statusShort === 'HT' ? 'MT' : `${elapsed || 0}'`;
+    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold animate-pulse">● EN DIRECT ${min}</span>`;
+  }
+  if (['FT', 'AET', 'PEN'].includes(statusShort)) return `<span class="px-2 py-0.5 rounded-full bg-slate-700 text-slate-200 text-[10px] font-semibold">Terminé</span>`;
+  if (['PST', 'CANC', 'ABD'].includes(statusShort)) return `<span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-semibold">${statusShort === 'PST' ? 'Reporté' : 'Annulé'}</span>`;
+  return '';
+}
+
+function renderMatchesView() {
+  const container = document.getElementById('matches-container');
+  const groups = {};
+
+  for (const f of currentFixtures) {
+    const hn = f.teams.home.name.toLowerCase();
+    const an = f.teams.away.name.toLowerCase();
+    if (searchQuery && !hn.includes(searchQuery) && !an.includes(searchQuery)) continue;
+    if (selectedCountry !== 'all' && f.league.country !== selectedCountry) continue;
+    if (selectedLeague !== 'all' && String(f.league.id) !== selectedLeague) continue;
+
+    const lid = f.league.id;
+    if (!groups[lid]) {
+      const p = PRIORITY_LEAGUES.indexOf(lid);
+      groups[lid] = { id: lid, name: f.league.name, country: f.league.country, logo: f.league.logo, priority: p === -1 ? 999 : p, matches: [] };
     }
+    groups[lid].matches.push(f);
+  }
 
-    function renderCouponSummary() {
-      const summary = document.getElementById("coupon-summary");
-      const stake = Number(document.getElementById("coupon-stake").value) || 0;
+  const sortedGroups = Object.values(groups).sort((a, b) => a.priority - b.priority || a.country.localeCompare(b.country));
+  if (!sortedGroups.length) {
+    container.innerHTML = `<div class="p-8 text-center text-sm text-slate-400 bg-slate-900/50 rounded-xl border border-white/10">Aucun match trouvé pour cette sélection.</div>`;
+    return;
+  }
 
-      if (!currentCouponPicks.length) {
-        summary.innerHTML = "Aucune sélection active.";
-        return;
-      }
+  container.innerHTML = sortedGroups.map(g => {
+    const isOpen = expandedLeagues.has(g.id) || searchQuery.length > 0;
+    return `
+      <section class="rounded-xl overflow-hidden border border-white/10 bg-slate-900/70">
+        <button onclick="toggleLeague(${g.id})" class="w-full px-3.5 py-2.5 flex items-center justify-between bg-slate-800/80 hover:bg-slate-800 transition">
+          <div class="flex items-center gap-2 text-left min-w-0">
+            ${renderLeagueLogo(g.logo, 20)}
+            <span class="text-xs font-bold truncate">${g.country} &rsaquo; ${g.name}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 text-slate-300">${g.matches.length}</span>
+          </div>
+          <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-slate-400 shrink-0"></i>
+        </button>
+        <div class="${isOpen ? 'p-2 space-y-2' : 'hidden'}">
+          ${g.matches.map(f => renderMatchRow(f)).join('')}
+        </div>
+      </section>`;
+  }).join('');
+  if (window.lucide) lucide.createIcons();
+}
 
-      const totalOdd = currentCouponPicks.reduce((acc, m) => acc * Number(m.safeOdd || 1.35), 1);
-      const realCombinedProb = currentCouponPicks.reduce((acc, m) => acc * (getConfidence(m) / 100), 1) * 100;
-      const gain = stake * totalOdd;
+function renderMatchRow(f) {
+  const s = f.fixture.status.short;
+  const isLive = ['1H', '2H', 'HT', 'ET', 'P', 'BT'].includes(s);
+  const isFinished = ['FT', 'AET', 'PEN'].includes(s);
+  const isBlocked = ['PST', 'CANC', 'ABD'].includes(s);
+  const isFav = favorites.some(x => x.fixture.id === f.fixture.id);
 
-      summary.innerHTML = `
-        <strong>Matchs sélectionnés :</strong> ${currentCouponPicks.length} / 5<br/>
-        <strong>Cote totale estimée :</strong> ${totalOdd.toFixed(2)}<br/>
-        <strong>Probabilité réelle combinée :</strong> ${realCombinedProb.toFixed(1)}%<br/>
-        <strong>Gain potentiel :</strong> ${Math.round(gain).toLocaleString("fr-FR")} FCFA
-      `;
-    }
+  const scoreKey = `${f.goals.home ?? 0}-${f.goals.away ?? 0}`;
+  const prevScore = lastScoresMap[f.fixture.id];
+  const isGoalFlash = isLive && prevScore && prevScore !== scoreKey;
+  lastScoresMap[f.fixture.id] = scoreKey;
 
-    function shareCouponWhatsApp() {
-      if (!currentCouponPicks.length) {
-        alert("Aucun coupon disponible pour le moment.");
-        return;
-      }
+  const centerText = (isLive || isFinished)
+    ? `<span class="font-black text-base tracking-wide ${isGoalFlash ? 'text-amber-400 animate-bounce inline-block' : ''}">${f.goals.home ?? 0} - ${f.goals.away ?? 0}</span>`
+    : `<span class="text-xs font-bold text-slate-400">VS</span>`;
 
-      const totalOdd = currentCouponPicks.reduce((acc, m) => acc * Number(m.safeOdd || 1.35), 1);
-      let message = "🛡️ *PRO-BET-PRONO v7.0 — Coupon du jour (5 matchs)*\n\n";
+  const bestPick = analyzeMatchSmart(f)[0];
+  const smartBadge = bestPick ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">IA ${bestPick.confidence}%</span>` : '';
 
-      currentCouponPicks.forEach((m, i) => {
-        const evTxt = typeof m.evPct === "number" && m.evPct > 0 ? ` [Value +${m.evPct.toFixed(1)}%]` : "";
-        message += `${i + 1}. *${m.home} – ${m.away}*\n`;
-        message += `   ✅ ${m.safePick || "Double Chance 1X"} @ *${Number(m.safeOdd || 1.35).toFixed(2)}*${evTxt}\n`;
-      });
+  const odds = f.odds1X2 || null;
+  const oddsRow = (!isBlocked && odds) ? `
+    <div class="grid grid-cols-3 gap-1.5 mt-2 pt-2 border-t border-white/10">
+      <button onclick='addToCoupon(${JSON.stringify({ id: f.fixture.id, home: f.teams.home, away: f.teams.away, market: "1", odd: odds.home }).replace(/'/g, "&#39;")})' class="py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600 text-[11px] font-bold transition">1 <span class="text-emerald-400 ml-1">${odds.home}</span></button>
+      <button onclick='addToCoupon(${JSON.stringify({ id: f.fixture.id, home: f.teams.home, away: f.teams.away, market: "N", odd: odds.draw }).replace(/'/g, "&#39;")})' class="py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600 text-[11px] font-bold transition">N <span class="text-emerald-400 ml-1">${odds.draw}</span></button>
+      <button onclick='addToCoupon(${JSON.stringify({ id: f.fixture.id, home: f.teams.home, away: f.teams.away, market: "2", odd: odds.away }).replace(/'/g, "&#39;")})' class="py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-600 text-[11px] font-bold transition">2 <span class="text-emerald-400 ml-1">${odds.away}</span></button>
+    </div>` : '';
 
-      message += `\n🔥 *Cote totale estimée : ${totalOdd.toFixed(2)}*\n`;
-      message += "\n👉 Voir tous les matchs & cotes réelles :\nhttps://lass175.github.io/PRO-BET-PRONO/";
+  return `
+    <div class="p-3 rounded-xl bg-slate-950/60 border border-white/10">
+      <div class="flex items-center justify-between text-xs mb-2">
+        <div class="flex items-center gap-2">
+          <span class="font-semibold text-slate-400">${formatLocalTime(f.fixture.date)}</span>
+          ${smartBadge}
+        </div>
+        <div class="flex items-center gap-2">
+          ${renderStatusBadge(s, f.fixture.status.elapsed)}
+          <button onclick='toggleFavorite(${JSON.stringify(f).replace(/'/g, "&#39;")})' class="p-1 rounded hover:bg-slate-800" title="Favori">
+            <i data-lucide="star" class="w-3.5 h-3.5 ${isFav ? 'text-amber-400 fill-amber-400' : 'text-slate-500'}"></i>
+          </button>
+        </div>
+      </div>
 
-      window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank");
-    }
+      <div onclick='openMatchModal(${JSON.stringify(f).replace(/'/g, "&#39;")})' class="cursor-pointer grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <div class="flex items-center gap-2 justify-end text-right min-w-0">
+          <span class="text-xs sm:text-sm font-semibold truncate">${f.teams.home.name}</span>
+          ${renderTeamLogo(f.teams.home.name, f.teams.home.logo, 34)}
+        </div>
+        <div class="px-2 text-center">${centerText}</div>
+        <div class="flex items-center gap-2 justify-start text-left min-w-0">
+          ${renderTeamLogo(f.teams.away.name, f.teams.away.logo, 34)}
+          <span class="text-xs sm:text-sm font-semibold truncate">${f.teams.away.name}</span>
+        </div>
+      </div>
+      ${oddsRow}
+    </div>`;
+}
 
-    loadMatches();
-  </script>
+// ================= FICHE MATCH =================
+function openMatchModal(f) {
+  const s = f.fixture.status.short;
+  const isBlocked = ['PST', 'CANC', 'ABD'].includes(s);
+  const picks = analyzeMatchSmart(f);
+  document.getElementById('modal-league').textContent = `${f.league.country} › ${f.league.name}`;
 
-  <!-- 2E CODE ADSTERRA (Social Bar / Script global) -->
-  <script data-cfasync="false" src="https://czernik.org/14/d003651cb8baa3c0a92c53685437183e"></script>
+  document.getElementById('modal-body').innerHTML = `
+    <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
+      <div class="flex flex-col items-center gap-2">
+        ${renderTeamLogo(f.teams.home.name, f.teams.home.logo, 56)}
+        <span class="text-sm font-bold">${f.teams.home.name}</span>
+      </div>
+      <div>
+        <div class="text-xl font-black">${(f.goals.home !== null) ? `${f.goals.home} - ${f.goals.away}` : 'VS'}</div>
+        <div class="mt-1">${renderStatusBadge(s, f.fixture.status.elapsed) || `<span class="text-[11px] text-slate-400">${formatLocalTime(f.fixture.date)}</span>`}</div>
+      </div>
+      <div class="flex flex-col items-center gap-2">
+        ${renderTeamLogo(f.teams.away.name, f.teams.away.logo, 56)}
+        <span class="text-sm font-bold">${f.teams.away.name}</span>
+      </div>
+    </div>
 
-  <!-- ENREGISTREMENT SERVICE WORKER (PWA) -->
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js");
-      });
-    }
-  </script>
+    ${isBlocked ? `<div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs text-center">Match reporté ou annulé — aucun pronostic proposé.</div>` : `
+      ${picks.length ? `
+      <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+        <p class="text-xs font-bold text-emerald-400">Recommandation Machine IA</p>
+        ${picks.map(p => `
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div><b>${p.label}</b> <span class="text-slate-400">(${p.reason})</span></div>
+            <button onclick='addToCoupon(${JSON.stringify(p).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold shrink-0">
+              +${p.odd}
+            </button>
+          </div>`).join('')}
+      </div>` : ''}
+      <div class="p-3 rounded-xl bg-slate-800/60 border border-white/10 space-y-2">
+        <p class="text-xs font-bold text-sky-400">Marchés disponibles</p>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-2 rounded-lg bg-slate-900 flex justify-between"><span>Over 2.5</span><b>${f.oddsOU25?.over || 'Non disponible'}</b></div>
+          <div class="p-2 rounded-lg bg-slate-900 flex justify-between"><span>Under 2.5</span><b>${f.oddsOU25?.under || 'Non disponible'}</b></div>
+          <div class="p-2 rounded-lg bg-slate-900 flex justify-between"><span>BTTS Oui</span><b>${f.oddsBTTS?.yes || 'Non disponible'}</b></div>
+          <div class="p-2 rounded-lg bg-slate-900 flex justify-between"><span>BTTS Non</span><b>${f.oddsBTTS?.no || 'Non disponible'}</b></div>
+        </div>
+      </div>`}`;
 
-  <!-- Bouton d'installation PWA (PRO-BET-PRONO v7.0) -->
-  <button
-    id="pwa-install-btn"
-    type="button"
-    style="
-      display: none;
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 999;
-      background: linear-gradient(135deg, #f59e0b, #fbbf24);
-      color: #0f172a;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 22px;
-      font-size: 14px;
-      font-weight: 800;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
-      cursor: pointer;
-      white-space: nowrap;
-    "
-  >
-    📲 Installer PRO-BET-PRONO
-  </button>
+  document.getElementById('match-modal').classList.remove('hidden');
+}
 
-  <script>
-    let deferredPrompt = null;
-    const installBtn = document.getElementById("pwa-install-btn");
+function closeMatchModal() { document.getElementById('match-modal').classList.add('hidden'); }
 
-    const isStandalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      window.navigator.standalone === true;
+// ================= COUPON, HISTORIQUE & % DE RÉUSSITE =================
+function addToCoupon(item) {
+  const idx = coupon.findIndex(x => x.id === item.id);
+  if (idx !== -1) coupon[idx] = item;
+  else coupon.push(item);
+  saveCouponState();
+}
 
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      if (!isStandalone) {
-        installBtn.style.display = "inline-flex";
-      }
-    });
+function removeFromCoupon(id) { coupon = coupon.filter(x => x.id !== id); saveCouponState(); }
+function clearCoupon() { coupon = []; saveCouponState(); }
 
-    installBtn.addEventListener("click", async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === "accepted") {
-          installBtn.style.display = "none";
-        }
-        deferredPrompt = null;
-      } else {
-        alert(
-          "Pour installer PRO-BET-PRONO :\n\n• Sur Android (Chrome) : menu ⋮ → Installer l'application.\n• Sur iPhone (Safari) : bouton Partager → Sur l'écran d'accueil."
-        );
-      }
-    });
+function saveCouponState() {
+  localStorage.setItem('pronolive_coupon', JSON.stringify(coupon));
+  document.getElementById('coupon-count').textContent = coupon.length;
+  renderCoupon();
+  updateWinrateBadge();
+}
 
-    window.addEventListener("appinstalled", () => {
-      installBtn.style.display = "none";
-      deferredPrompt = null;
-    });
-  </script>
+function toggleCouponDrawer() {
+  document.getElementById('coupon-drawer').classList.toggle('hidden');
+  renderCoupon();
+}
+
+function renderCoupon() {
+  const box = document.getElementById('coupon-items');
+  if (!coupon.length) {
+    box.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Clique sur une cote ou utilise la Machine IA ci-dessus.</p>`;
+    document.getElementById('coupon-total-odd').textContent = '1.00';
+    return;
+  }
+  let total = 1;
+  box.innerHTML = coupon.map(c => {
+    total *= parseFloat(c.odd || 1);
+    return `
+      <div class="p-2.5 rounded-xl bg-slate-800/80 border border-white/10 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            ${renderTeamLogo(c.home.name, c.home.logo, 22)}
+            <span class="text-[11px] font-semibold truncate">${c.home.name} vs ${c.away.name}</span>
+            ${renderTeamLogo(c.away.name, c.away.logo, 22)}
+          </div>
+          <button onclick="removeFromCoupon(${c.id})" class="text-slate-400 hover:text-red-400 text-xs">✕</button>
+        </div>
+        <div class="flex justify-between text-xs">
+          <span class="text-slate-300">Choix : <b>${c.market}</b>${c.confidence ? ` <span class="text-emerald-400">(${c.confidence}%)</span>` : ''}</span>
+          <span class="font-bold text-emerald-400">@ ${c.odd}</span>
+        </div>
+        ${c.reason ? `<p class="text-[10px] text-slate-400">${c.reason}</p>` : ''}
+      </div>`;
+  }).join('');
+  document.getElementById('coupon-total-odd').textContent = total.toFixed(2);
+}
+
+function saveCouponToHistory() {
+  if (!coupon.length) return;
+  historyList.unshift({
+    id: Date.now(),
+    date: new Date().toLocaleString('fr-FR'),
+    totalOdd: document.getElementById('coupon-total-odd').textContent,
+    status: 'pending', // 'pending' | 'won' | 'lost'
+    items: [...coupon]
+  });
+  localStorage.setItem('pronolive_history', JSON.stringify(historyList.slice(0, 50)));
+  updateWinrateBadge();
+  alert('Coupon sauvegardé dans l’historique.');
+}
+
+function setHistoryStatus(id, status) {
+  const h = historyList.find(x => x.id === id);
+  if (h) {
+    h.status = status;
+    localStorage.setItem('pronolive_history', JSON.stringify(historyList));
+    updateWinrateBadge();
+    openSection('history');
+  }
+}
+
+function updateWinrateBadge() {
+  const settled = historyList.filter(h => h.status === 'won' || h.status === 'lost');
+  const el = document.getElementById('header-winrate');
+  if (!settled.length) { el.textContent = 'Taux: --%'; return; }
+  const won = settled.filter(h => h.status === 'won').length;
+  const pct = Math.round((won / settled.length) * 100);
+  el.textContent = `Taux: ${pct}% (${won}/${settled.length})`;
+}
+
+function shareCouponWhatsApp() {
+  if (!coupon.length) return;
+  const lines = coupon.map(c => `• ${c.home.name} vs ${c.away.name} → ${c.market} (@ ${c.odd})`);
+  const total = document.getElementById('coupon-total-odd').textContent;
+  const msg = encodeURIComponent(`🎟️ *Mon Coupon PronoLive*\n\n${lines.join('\n')}\n\n📊 *Cote totale : ${total}*`);
+  window.open(`https://wa.me/?text=${msg}`, '_blank');
+}
+
+// ================= FAVORIS & HISTORIQUE =================
+function toggleFavorite(f) {
+  const idx = favorites.findIndex(x => x.fixture.id === f.fixture.id);
+  if (idx !== -1) favorites.splice(idx, 1);
+  else favorites.unshift(f);
+  localStorage.setItem('pronolive_favorites', JSON.stringify(favorites));
+  renderMatchesView();
+}
+
+function openSection(type) {
+  const title = document.getElementById('side-modal-title');
+  const body = document.getElementById('side-modal-body');
+  if (type === 'favorites') {
+    title.textContent = 'Mes matchs favoris';
+    body.innerHTML = favorites.length ? favorites.map(f => renderMatchRow(f)).join('') : `<p class="text-xs text-slate-400 text-center py-6">Aucun match en favori.</p>`;
+  } else {
+    const settled = historyList.filter(h => h.status === 'won' || h.status === 'lost');
+    const won = settled.filter(h => h.status === 'won').length;
+    const pct = settled.length ? Math.round((won / settled.length) * 100) : 0;
+    title.textContent = `Historique — ${settled.length ? pct + '% validés' : 'en attente'}`;
+    body.innerHTML = historyList.length ? historyList.map(h => `
+      <div class="p-3 rounded-xl bg-slate-800/70 border border-white/10 text-xs space-y-2">
+        <div class="flex justify-between items-center">
+          <span class="text-slate-400">${h.date}</span>
+          <b class="text-emerald-400">Cote ${h.totalOdd}</b>
+        </div>
+        ${h.items.map(i => `<div class="flex items-center gap-1.5">${renderTeamLogo(i.home.name, i.home.logo, 18)} <span class="truncate">${i.home.name} vs ${i.away.name} (${i.market} @ ${i.odd})</span> ${renderTeamLogo(i.away.name, i.away.logo, 18)}</div>`).join('')}
+        <div class="flex gap-2 pt-1 border-t border-white/10">
+          <button onclick="setHistoryStatus(${h.id}, 'won')" class="flex-1 py-1 rounded text-[11px] font-bold ${h.status === 'won' ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-300'}">Validé</button>
+          <button onclick="setHistoryStatus(${h.id}, 'lost')" class="flex-1 py-1 rounded text-[11px] font-bold ${h.status === 'lost' ? 'bg-red-600 text-white' : 'bg-slate-700 text-slate-300'}">Perdu</button>
+        </div>
+      </div>`).join('') : `<p class="text-xs text-slate-400 text-center py-6">Aucun coupon enregistré.</p>`;
+  }
+  document.getElementById('side-modal').classList.remove('hidden');
+  if (window.lucide) lucide.createIcons();
+}
+
+// ================= INITIALISATION & LIVE AUTO-REFRESH =================
+saveCouponState();
+fetchMatches('today');
+setInterval(() => {
+  if (currentTab === 'live' && document.visibilityState === 'visible') {
+    fetchMatches('live', true);
+  }
+}, 45000);
+</script>
 </body>
 </html>
