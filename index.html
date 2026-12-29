@@ -151,9 +151,8 @@
 
 <script>
 // ================= CONFIGURATION =================
-// IMPORTANT : La clé API-Football NE DOIT PAS être mise côté client.
-// Passe par un proxy (Supabase Edge Function ou Cloudflare Worker) qui ajoute x-apisports-key.
-const PROXY_URL = 'https://TON-PROJET.supabase.co/functions/v1/football-proxy';
+// Proxy Supabase Edge Function sécurisé (la clé API-Football reste côté serveur)
+const PROXY_URL = 'https://ridhjdsymnkubjsjbwfm.supabase.co/functions/v1/dynamic-api';
 
 const PRIORITY_LEAGUES = [2, 3, 39, 140, 135, 78, 61, 386];
 const CACHE_PREFIX = 'pronolive_matches_v1_';
@@ -623,7 +622,7 @@ function saveCouponToHistory() {
     id: Date.now(),
     date: new Date().toLocaleString('fr-FR'),
     totalOdd: document.getElementById('coupon-total-odd').textContent,
-    status: 'pending', // 'pending' | 'won' | 'lost'
+    status: 'pending',
     items: [...coupon]
   });
   localStorage.setItem('pronolive_history', JSON.stringify(historyList.slice(0, 50)));
@@ -696,6 +695,7 @@ function openSection(type) {
 }
 
 // ================= INITIALISATION & LIVE AUTO-REFRESH =================
+if (window.lucide) lucide.createIcons();
 saveCouponState();
 fetchMatches('today');
 setInterval(() => {
