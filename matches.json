@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T10:02:05Z",
+  "updated_at": "2026-12-30T17:51:07Z",
   "matches": [
     {
       "league": "Premier League",
@@ -9,9 +9,9 @@
       "status": "NS",
       "live": false,
       "safePick": "Double Chance 1X",
-      "safeOdd": 1.32,
-      "impliedProb": 73.2,
-      "evPct": -3.38,
+      "safeOdd": 1.31,
+      "impliedProb": 74.3,
+      "evPct": -2.63,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -23,9 +23,9 @@
       "status": "NS",
       "live": false,
       "safePick": "Double Chance 12",
-      "safeOdd": 1.25,
-      "impliedProb": 77.4,
-      "evPct": -3.22,
+      "safeOdd": 1.24,
+      "impliedProb": 78.0,
+      "evPct": -3.24,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -37,9 +37,9 @@
       "status": "NS",
       "live": false,
       "safePick": "Double Chance 12",
-      "safeOdd": 1.25,
-      "impliedProb": 77.5,
-      "evPct": -3.18,
+      "safeOdd": 1.26,
+      "impliedProb": 77.2,
+      "evPct": -2.73,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -51,9 +51,9 @@
       "status": "NS",
       "live": false,
       "safePick": "Double Chance X2",
-      "safeOdd": 1.31,
-      "impliedProb": 73.3,
-      "evPct": -3.99,
+      "safeOdd": 1.33,
+      "impliedProb": 73.6,
+      "evPct": -2.17,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -66,8 +66,8 @@
       "live": false,
       "safePick": "Double Chance X2",
       "safeOdd": 1.24,
-      "impliedProb": 78.4,
-      "evPct": -2.77,
+      "impliedProb": 78.9,
+      "evPct": -2.2,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -81,7 +81,7 @@
       "safePick": "Double Chance 12",
       "safeOdd": 1.22,
       "impliedProb": 78.2,
-      "evPct": -4.56,
+      "evPct": -4.62,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -93,9 +93,9 @@
       "status": "NS",
       "live": false,
       "safePick": "-4.5 buts",
-      "safeOdd": 1.23,
-      "impliedProb": 76.7,
-      "evPct": -5.6,
+      "safeOdd": 1.22,
+      "impliedProb": 76.9,
+      "evPct": -6.16,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -108,8 +108,8 @@
       "live": false,
       "safePick": "Double Chance 12",
       "safeOdd": 1.29,
-      "impliedProb": 74.1,
-      "evPct": -4.41,
+      "impliedProb": 74.2,
+      "evPct": -4.26,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -122,8 +122,8 @@
       "live": false,
       "safePick": "Double Chance 1X",
       "safeOdd": 1.22,
-      "impliedProb": 77.3,
-      "evPct": -5.7,
+      "impliedProb": 77.6,
+      "evPct": -5.29,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -136,8 +136,8 @@
       "live": false,
       "safePick": "-3.5 buts",
       "safeOdd": 1.22,
-      "impliedProb": 76.6,
-      "evPct": -6.56,
+      "impliedProb": 76.4,
+      "evPct": -6.8,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -150,8 +150,8 @@
       "live": false,
       "safePick": "Double Chance 12",
       "safeOdd": 1.3,
-      "impliedProb": 73.7,
-      "evPct": -4.19,
+      "impliedProb": 73.4,
+      "evPct": -4.52,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -164,8 +164,8 @@
       "live": false,
       "safePick": "Double Chance 12",
       "safeOdd": 1.27,
-      "impliedProb": 76.1,
-      "evPct": -3.3,
+      "impliedProb": 76.0,
+      "evPct": -3.52,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -178,8 +178,8 @@
       "live": false,
       "safePick": "Double Chance 12",
       "safeOdd": 1.28,
-      "impliedProb": 75.4,
-      "evPct": -3.5,
+      "impliedProb": 75.0,
+      "evPct": -3.99,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -193,7 +193,7 @@
       "safePick": "Double Chance 1X",
       "safeOdd": 1.22,
       "impliedProb": 79.0,
-      "evPct": -3.62,
+      "evPct": -3.64,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -206,8 +206,8 @@
       "live": false,
       "safePick": "Double Chance 1X",
       "safeOdd": 1.23,
-      "impliedProb": 78.9,
-      "evPct": -3.01,
+      "impliedProb": 78.7,
+      "evPct": -3.18,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -235,7 +235,7 @@
       "safePick": "Double Chance 1X",
       "safeOdd": 1.3,
       "impliedProb": 74.7,
-      "evPct": -2.85,
+      "evPct": -2.89,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -249,7 +249,7 @@
       "safePick": "Double Chance 1X",
       "safeOdd": 1.26,
       "impliedProb": 76.3,
-      "evPct": -3.92,
+      "evPct": -3.82,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -262,8 +262,8 @@
       "live": false,
       "safePick": "V1 (Liverpool)",
       "safeOdd": 1.3,
-      "impliedProb": 75.3,
-      "evPct": -2.12,
+      "impliedProb": 75.4,
+      "evPct": -2.01,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -277,7 +277,7 @@
       "safePick": "Double Chance 12",
       "safeOdd": 1.25,
       "impliedProb": 77.2,
-      "evPct": -3.45,
+      "evPct": -3.5,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -288,10 +288,10 @@
       "kickoff": "2027-01-02T15:00:00Z",
       "status": "NS",
       "live": false,
-      "safePick": "+1.5 buts",
+      "safePick": "V1 (Arsenal)",
       "safeOdd": 1.22,
-      "impliedProb": 77.3,
-      "evPct": -5.64,
+      "impliedProb": 79.7,
+      "evPct": -2.83,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -319,7 +319,7 @@
       "safePick": "-3.5 buts",
       "safeOdd": 1.22,
       "impliedProb": 76.1,
-      "evPct": -7.18,
+      "evPct": -7.21,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     },
@@ -346,14 +346,28 @@
       "live": false,
       "safePick": "Double Chance 12",
       "safeOdd": 1.31,
-      "impliedProb": 74.1,
-      "evPct": -2.97,
+      "impliedProb": 73.9,
+      "evPct": -3.19,
       "pickSource": "Sportmonks Odds",
       "source": "Sportmonks"
     }
   ],
   "suggested_coupon": {
     "selections": [
+      {
+        "league": "Premier League",
+        "home": "Arsenal",
+        "away": "Ipswich Town",
+        "kickoff": "2027-01-02T15:00:00Z",
+        "status": "NS",
+        "live": false,
+        "safePick": "V1 (Arsenal)",
+        "safeOdd": 1.22,
+        "impliedProb": 79.7,
+        "evPct": -2.83,
+        "pickSource": "Sportmonks Odds",
+        "source": "Sportmonks"
+      },
       {
         "league": "Premier League",
         "home": "Leeds United",
@@ -364,21 +378,7 @@
         "safePick": "Double Chance 1X",
         "safeOdd": 1.22,
         "impliedProb": 79.0,
-        "evPct": -3.62,
-        "pickSource": "Sportmonks Odds",
-        "source": "Sportmonks"
-      },
-      {
-        "league": "Premier League",
-        "home": "Brighton & Hove Albion",
-        "away": "Manchester United",
-        "kickoff": "2027-01-02T12:30:00Z",
-        "status": "NS",
-        "live": false,
-        "safePick": "Double Chance 1X",
-        "safeOdd": 1.23,
-        "impliedProb": 78.9,
-        "evPct": -3.01,
+        "evPct": -3.64,
         "pickSource": "Sportmonks Odds",
         "source": "Sportmonks"
       },
@@ -391,8 +391,22 @@
         "live": false,
         "safePick": "Double Chance X2",
         "safeOdd": 1.24,
-        "impliedProb": 78.4,
-        "evPct": -2.77,
+        "impliedProb": 78.9,
+        "evPct": -2.2,
+        "pickSource": "Sportmonks Odds",
+        "source": "Sportmonks"
+      },
+      {
+        "league": "Premier League",
+        "home": "Brighton & Hove Albion",
+        "away": "Manchester United",
+        "kickoff": "2027-01-02T12:30:00Z",
+        "status": "NS",
+        "live": false,
+        "safePick": "Double Chance 1X",
+        "safeOdd": 1.23,
+        "impliedProb": 78.7,
+        "evPct": -3.18,
         "pickSource": "Sportmonks Odds",
         "source": "Sportmonks"
       },
@@ -406,27 +420,13 @@
         "safePick": "Double Chance 12",
         "safeOdd": 1.22,
         "impliedProb": 78.2,
-        "evPct": -4.56,
-        "pickSource": "Sportmonks Odds",
-        "source": "Sportmonks"
-      },
-      {
-        "league": "Premier League",
-        "home": "Fulham",
-        "away": "Arsenal",
-        "kickoff": "2026-12-30T19:30:00Z",
-        "status": "NS",
-        "live": false,
-        "safePick": "Double Chance 12",
-        "safeOdd": 1.25,
-        "impliedProb": 77.5,
-        "evPct": -3.18,
+        "evPct": -4.62,
         "pickSource": "Sportmonks Odds",
         "source": "Sportmonks"
       }
     ],
-    "total_odd": 2.84,
-    "real_prob_pct": 29.6,
+    "total_odd": 2.77,
+    "real_prob_pct": 30.6,
     "note": "Sélection de 5 matchs optimisée par probabilité réelle (marge bookmaker retirée). Aucun gain garanti."
   }
 }
